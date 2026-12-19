@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Digital Circuit Designer and Tester</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div><h1>Digital Circuit Designer</h1><p>Build a circuit, set the correct answers, and check your work.</p></div>
+    <div class="header-actions">
+      <button id="new">New circuit</button><button id="save">Save project</button>
+      <button id="open">Open project</button><input hidden id="project-file" type="file" accept=".json,application/json">
+      <button id="hdl-mode">Upload Verilog</button>
+    </div>
+  </header>
+  <nav><span id="status" role="status">Choose an example or create a circuit.</span></nav>
+  <main id="main">
+    <aside class="tools">
+      <h2>1. Choose or build a circuit</h2>
+      <section id="visual-tools">
+        <label>Start with an example<select id="examples">
+          <option value="">Choose a circuit…</option>
+          <option value="adder4_carry_stuck0">Adder4 Carry Stuck0</option>
+          <option value="adder4_correct">Adder4 Correct</option>
+          <option value="comparator2_correct">Comparator2 Correct</option>
+          <option value="comparator2_gt_uses_gte">Comparator2 Gt Uses Gte</option>
+          <option value="decoder_correct">Decoder Correct</option>
+          <option value="decoder_outputs_swapped">Decoder Outputs Swapped</option>
+          <option value="full_adder_correct">Full Adder Correct</option>
+          <option value="full_adder_missing_carry_term">Full Adder Missing Carry Term</option>
+          <option value="mux2_correct">Mux2 Correct</option>
+          <option value="mux2_select_stuck0">Mux2 Select Stuck0</option>
+          <option value="mux4_correct">Mux4 Correct</option>
+          <option value="mux4_select_high_stuck0">Mux4 Select High Stuck0</option>
+          <option value="xor_correct">Xor Correct</option>
+          <option value="xor_or_gate_error">Xor Or Gate Error</option>
+        </select></label>
+        <details class="build-options"><summary>Build my own circuit</summary>
+        <div class="button-grid"><button id="add-input">+ Input</button><button id="add-output">+ Output</button></div>
+        <label>Add gate<select id="gate-kind"><option>AND</option><option>OR</option><option>XOR</option><option>NOT</option><option>NAND</option><option>NOR</option><option>XNOR</option><option>BUF</option><option>CONST0</option><option>CONST1</option></select></label>
+        <button id="add-gate">+ Add gate</button>
+        <button id="remove-selected">Delete selected</button>
+        <button id="fit">Fit circuit</button>
+        <div class="wire-controls">
+          <button id="connect-mode" type="button" aria-pressed="false">Connect wires</button>
+          <button id="cancel-connection" type="button" hidden>Cancel connection</button>
+        </div>
+        <p id="wire-help" class="wire-help">Turn on Connect wires, click the source block, then click the destination block. You can also connect right-side dots to left-side dots.</p>
+        <label>Selected item name<input id="node-name" placeholder="Select an input or output"></label>
+        <p class="hint">Click a block to select it. To connect blocks, click the right pin, then the left pin. Drag blocks to move them.</p>
+        </details>
+      </section>
+      <section id="verilog-tools" hidden>
+        <label>Verilog file (.v or .sv)<input id="verilog-file" type="file" accept=".v,.sv"></label>
+        <label>Top-level module<input id="module-name" value="xor_correct" spellcheck="false"></label>
+        <label>Input ports, comma separated<input id="input-ports" value="A,B" spellcheck="false"></label>
+        <label>Output ports, comma separated<input id="output-ports" value="Y" spellcheck="false"></label>
+        <button id="set-ports">Set port names</button>
+        <p class="hint">The first version supports combinational modules with individually named, one-bit ports. Running uploads requires Icarus Verilog installed locally.</p>
+      </section>
+      <details class="more-options inline-options"><summary>Table tools</summary>
+        <button id="csv-import">Import truth table CSV</button><input hidden id="csv-file" type="file" accept=".csv,text/csv">
+        <button id="csv-export">Export truth table CSV</button>
+      </details>
+      <button id="verify" class="primary">Check my circuit</button>
+    </aside>
+    <section class="work">
+      <div class="panel-heading"><div><h2 id="workspace-title">Your circuit</h2><span id="workspace-subtitle">Choose an example to get started.</span></div></div>
+      <div id="canvas-wrap"><svg id="canvas" viewBox="0 0 1100 600" aria-label="Circuit editor"></svg></div>
+      <div id="hdl-view" hidden><div class="empty"><h3>Uploaded Verilog</h3><p id="hdl-description">Choose a local .v or .sv file, then set its module and port names.</p></div><pre id="hdl-source"></pre></div>
+      <div class="table-head"><div><h2>2. Set the expected answers</h2><span class="table-help">Choose 0 or 1 for each output.</span></div><span id="row-count"></span></div>
+      <div class="table-wrap"><table id="truth-table"></table></div>
+    </section>
+    <aside class="results" hidden><h2>Check results</h2><div id="summary" class="empty">Check your circuit to see the results.</div>
+      <label class="filter-label"><input id="fail-only" type="checkbox"> Show failing rows only</label>
+      <div id="result-list"></div><div id="inspection" class="inspection"></div>
+    </aside>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "name": "full_adder_missing_carry_term",
+  "inputs": [
+    "A",
+    "B",
+    "Cin"
+  ],
+  "outputs": [
+    "Sum",
+    "Cout"
+  ],
+  "gates": [
+    {
+      "out": "fa_x",
+      "kind": "XOR",
+      "ins": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "out": "fa_sum",
+      "kind": "XOR",
+      "ins": [
+        "fa_x",
+        "Cin"
+      ]
+    },
+    {
+      "out": "fa_ab",
+      "kind": "AND",
+      "ins": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "out": "fa_carry",
+      "kind": "BUF",
+      "ins": [
+        "fa_ab"
+      ]
+    },
+    {
+      "out": "Sum",
+      "kind": "BUF",
+      "ins": [
+        "fa_sum"
+      ]
+    },
+    {
+      "out": "Cout",
+      "kind": "BUF",
+      "ins": [
+        "fa_carry"
+      ]
+    }
+  ],
+  "note": "Carry omits (A XOR B) AND Cin."
+}

@@ -1,0 +1,45 @@
+{
+  "name": "mux2_correct",
+  "inputs": [
+    "D0",
+    "D1",
+    "S"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "out": "ns",
+      "kind": "NOT",
+      "ins": [
+        "S"
+      ]
+    },
+    {
+      "out": "lo",
+      "kind": "AND",
+      "ins": [
+        "D0",
+        "ns"
+      ]
+    },
+    {
+      "out": "hi",
+      "kind": "AND",
+      "ins": [
+        "D1",
+        "S"
+      ]
+    },
+    {
+      "out": "Y",
+      "kind": "OR",
+      "ins": [
+        "lo",
+        "hi"
+      ]
+    }
+  ],
+  "note": "2-to-1 multiplexer passes all rows."
+}

@@ -1,0 +1,124 @@
+{
+  "name": "mux4_select_high_stuck0",
+  "inputs": [
+    "D0",
+    "D1",
+    "D2",
+    "D3",
+    "S0",
+    "S1"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "out": "n0",
+      "kind": "NOT",
+      "ins": [
+        "S0"
+      ]
+    },
+    {
+      "out": "s1stuck",
+      "kind": "CONST0",
+      "ins": []
+    },
+    {
+      "out": "n1",
+      "kind": "NOT",
+      "ins": [
+        "s1stuck"
+      ]
+    },
+    {
+      "out": "sel0",
+      "kind": "AND",
+      "ins": [
+        "n1",
+        "n0"
+      ]
+    },
+    {
+      "out": "pick0",
+      "kind": "AND",
+      "ins": [
+        "D0",
+        "sel0"
+      ]
+    },
+    {
+      "out": "sel1",
+      "kind": "AND",
+      "ins": [
+        "n1",
+        "S0"
+      ]
+    },
+    {
+      "out": "pick1",
+      "kind": "AND",
+      "ins": [
+        "D1",
+        "sel1"
+      ]
+    },
+    {
+      "out": "sel2",
+      "kind": "AND",
+      "ins": [
+        "s1stuck",
+        "n0"
+      ]
+    },
+    {
+      "out": "pick2",
+      "kind": "AND",
+      "ins": [
+        "D2",
+        "sel2"
+      ]
+    },
+    {
+      "out": "sel3",
+      "kind": "AND",
+      "ins": [
+        "s1stuck",
+        "S0"
+      ]
+    },
+    {
+      "out": "pick3",
+      "kind": "AND",
+      "ins": [
+        "D3",
+        "sel3"
+      ]
+    },
+    {
+      "out": "pair01",
+      "kind": "OR",
+      "ins": [
+        "pick0",
+        "pick1"
+      ]
+    },
+    {
+      "out": "pair23",
+      "kind": "OR",
+      "ins": [
+        "pick2",
+        "pick3"
+      ]
+    },
+    {
+      "out": "Y",
+      "kind": "OR",
+      "ins": [
+        "pair01",
+        "pair23"
+      ]
+    }
+  ],
+  "note": "High select line is stuck low on D2/D3 branches."
+}

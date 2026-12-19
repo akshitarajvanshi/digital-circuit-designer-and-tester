@@ -1,0 +1,50 @@
+{
+  "name": "mux2_select_stuck0",
+  "inputs": [
+    "D0",
+    "D1",
+    "S"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "out": "ns",
+      "kind": "NOT",
+      "ins": [
+        "S"
+      ]
+    },
+    {
+      "out": "lo",
+      "kind": "AND",
+      "ins": [
+        "D0",
+        "ns"
+      ]
+    },
+    {
+      "out": "zero",
+      "kind": "CONST0",
+      "ins": []
+    },
+    {
+      "out": "hi",
+      "kind": "AND",
+      "ins": [
+        "D1",
+        "zero"
+      ]
+    },
+    {
+      "out": "Y",
+      "kind": "OR",
+      "ins": [
+        "lo",
+        "hi"
+      ]
+    }
+  ],
+  "note": "S is disconnected from the D1 branch; D1 is never selected."
+}

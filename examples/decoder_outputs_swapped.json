@@ -1,0 +1,90 @@
+{
+  "name": "decoder_outputs_swapped",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "Y0",
+    "Y1",
+    "Y2",
+    "Y3"
+  ],
+  "gates": [
+    {
+      "out": "na",
+      "kind": "NOT",
+      "ins": [
+        "A"
+      ]
+    },
+    {
+      "out": "nb",
+      "kind": "NOT",
+      "ins": [
+        "B"
+      ]
+    },
+    {
+      "out": "q0",
+      "kind": "AND",
+      "ins": [
+        "na",
+        "nb"
+      ]
+    },
+    {
+      "out": "q1",
+      "kind": "AND",
+      "ins": [
+        "na",
+        "B"
+      ]
+    },
+    {
+      "out": "q2",
+      "kind": "AND",
+      "ins": [
+        "A",
+        "nb"
+      ]
+    },
+    {
+      "out": "q3",
+      "kind": "AND",
+      "ins": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "out": "Y0",
+      "kind": "BUF",
+      "ins": [
+        "q0"
+      ]
+    },
+    {
+      "out": "Y1",
+      "kind": "BUF",
+      "ins": [
+        "q1"
+      ]
+    },
+    {
+      "out": "Y2",
+      "kind": "BUF",
+      "ins": [
+        "q3"
+      ]
+    },
+    {
+      "out": "Y3",
+      "kind": "BUF",
+      "ins": [
+        "q2"
+      ]
+    }
+  ],
+  "note": "Output wires Y2 and Y3 are swapped."
+}

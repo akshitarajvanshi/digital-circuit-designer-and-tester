@@ -1,0 +1,242 @@
+{
+  "name": "adder4_carry_stuck0",
+  "inputs": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "B2",
+    "B3"
+  ],
+  "outputs": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "gates": [
+    {
+      "out": "c0",
+      "kind": "CONST0",
+      "ins": []
+    },
+    {
+      "out": "f0_x",
+      "kind": "XOR",
+      "ins": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "f0_sum",
+      "kind": "XOR",
+      "ins": [
+        "f0_x",
+        "c0"
+      ]
+    },
+    {
+      "out": "f0_ab",
+      "kind": "AND",
+      "ins": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "f0_xc",
+      "kind": "AND",
+      "ins": [
+        "f0_x",
+        "c0"
+      ]
+    },
+    {
+      "out": "f0_carry",
+      "kind": "OR",
+      "ins": [
+        "f0_ab",
+        "f0_xc"
+      ]
+    },
+    {
+      "out": "c1",
+      "kind": "CONST0",
+      "ins": []
+    },
+    {
+      "out": "S0",
+      "kind": "BUF",
+      "ins": [
+        "f0_sum"
+      ]
+    },
+    {
+      "out": "f1_x",
+      "kind": "XOR",
+      "ins": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "f1_sum",
+      "kind": "XOR",
+      "ins": [
+        "f1_x",
+        "c1"
+      ]
+    },
+    {
+      "out": "f1_ab",
+      "kind": "AND",
+      "ins": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "f1_xc",
+      "kind": "AND",
+      "ins": [
+        "f1_x",
+        "c1"
+      ]
+    },
+    {
+      "out": "f1_carry",
+      "kind": "OR",
+      "ins": [
+        "f1_ab",
+        "f1_xc"
+      ]
+    },
+    {
+      "out": "c2",
+      "kind": "BUF",
+      "ins": [
+        "f1_carry"
+      ]
+    },
+    {
+      "out": "S1",
+      "kind": "BUF",
+      "ins": [
+        "f1_sum"
+      ]
+    },
+    {
+      "out": "f2_x",
+      "kind": "XOR",
+      "ins": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "out": "f2_sum",
+      "kind": "XOR",
+      "ins": [
+        "f2_x",
+        "c2"
+      ]
+    },
+    {
+      "out": "f2_ab",
+      "kind": "AND",
+      "ins": [
+        "A2",
+        "B2"
+      ]
+    },
+    {
+      "out": "f2_xc",
+      "kind": "AND",
+      "ins": [
+        "f2_x",
+        "c2"
+      ]
+    },
+    {
+      "out": "f2_carry",
+      "kind": "OR",
+      "ins": [
+        "f2_ab",
+        "f2_xc"
+      ]
+    },
+    {
+      "out": "c3",
+      "kind": "BUF",
+      "ins": [
+        "f2_carry"
+      ]
+    },
+    {
+      "out": "S2",
+      "kind": "BUF",
+      "ins": [
+        "f2_sum"
+      ]
+    },
+    {
+      "out": "f3_x",
+      "kind": "XOR",
+      "ins": [
+        "A3",
+        "B3"
+      ]
+    },
+    {
+      "out": "f3_sum",
+      "kind": "XOR",
+      "ins": [
+        "f3_x",
+        "c3"
+      ]
+    },
+    {
+      "out": "f3_ab",
+      "kind": "AND",
+      "ins": [
+        "A3",
+        "B3"
+      ]
+    },
+    {
+      "out": "f3_xc",
+      "kind": "AND",
+      "ins": [
+        "f3_x",
+        "c3"
+      ]
+    },
+    {
+      "out": "f3_carry",
+      "kind": "OR",
+      "ins": [
+        "f3_ab",
+        "f3_xc"
+      ]
+    },
+    {
+      "out": "S3",
+      "kind": "BUF",
+      "ins": [
+        "f3_sum"
+      ]
+    },
+    {
+      "out": "S4",
+      "kind": "BUF",
+      "ins": [
+        "f3_carry"
+      ]
+    }
+  ],
+  "note": "Carry from bit 0 into bit 1 is stuck at 0."
+}

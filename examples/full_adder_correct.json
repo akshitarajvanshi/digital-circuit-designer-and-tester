@@ -1,0 +1,69 @@
+{
+  "name": "full_adder_correct",
+  "inputs": [
+    "A",
+    "B",
+    "Cin"
+  ],
+  "outputs": [
+    "Sum",
+    "Cout"
+  ],
+  "gates": [
+    {
+      "out": "fa_x",
+      "kind": "XOR",
+      "ins": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "out": "fa_sum",
+      "kind": "XOR",
+      "ins": [
+        "fa_x",
+        "Cin"
+      ]
+    },
+    {
+      "out": "fa_ab",
+      "kind": "AND",
+      "ins": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "out": "fa_xc",
+      "kind": "AND",
+      "ins": [
+        "fa_x",
+        "Cin"
+      ]
+    },
+    {
+      "out": "fa_carry",
+      "kind": "OR",
+      "ins": [
+        "fa_ab",
+        "fa_xc"
+      ]
+    },
+    {
+      "out": "Sum",
+      "kind": "BUF",
+      "ins": [
+        "fa_sum"
+      ]
+    },
+    {
+      "out": "Cout",
+      "kind": "BUF",
+      "ins": [
+        "fa_carry"
+      ]
+    }
+  ],
+  "note": "Full adder passes all rows."
+}

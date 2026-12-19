@@ -1,0 +1,155 @@
+{
+  "name": "comparator2_gt_uses_gte",
+  "inputs": [
+    "A0",
+    "A1",
+    "B0",
+    "B1"
+  ],
+  "outputs": [
+    "EQ",
+    "GT",
+    "LT"
+  ],
+  "gates": [
+    {
+      "out": "x0",
+      "kind": "XOR",
+      "ins": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "out": "e0",
+      "kind": "NOT",
+      "ins": [
+        "x0"
+      ]
+    },
+    {
+      "out": "x1",
+      "kind": "XOR",
+      "ins": [
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "out": "e1",
+      "kind": "NOT",
+      "ins": [
+        "x1"
+      ]
+    },
+    {
+      "out": "EQ",
+      "kind": "AND",
+      "ins": [
+        "e0",
+        "e1"
+      ]
+    },
+    {
+      "out": "nb1",
+      "kind": "NOT",
+      "ins": [
+        "B1"
+      ]
+    },
+    {
+      "out": "hi",
+      "kind": "AND",
+      "ins": [
+        "A1",
+        "nb1"
+      ]
+    },
+    {
+      "out": "nb0",
+      "kind": "NOT",
+      "ins": [
+        "B0"
+      ]
+    },
+    {
+      "out": "low",
+      "kind": "AND",
+      "ins": [
+        "A0",
+        "nb0"
+      ]
+    },
+    {
+      "out": "tie",
+      "kind": "AND",
+      "ins": [
+        "e1",
+        "low"
+      ]
+    },
+    {
+      "out": "gt",
+      "kind": "OR",
+      "ins": [
+        "hi",
+        "tie"
+      ]
+    },
+    {
+      "out": "na1",
+      "kind": "NOT",
+      "ins": [
+        "A1"
+      ]
+    },
+    {
+      "out": "lhi",
+      "kind": "AND",
+      "ins": [
+        "na1",
+        "B1"
+      ]
+    },
+    {
+      "out": "na0",
+      "kind": "NOT",
+      "ins": [
+        "A0"
+      ]
+    },
+    {
+      "out": "llow",
+      "kind": "AND",
+      "ins": [
+        "na0",
+        "B0"
+      ]
+    },
+    {
+      "out": "ltie",
+      "kind": "AND",
+      "ins": [
+        "e1",
+        "llow"
+      ]
+    },
+    {
+      "out": "LT",
+      "kind": "OR",
+      "ins": [
+        "lhi",
+        "ltie"
+      ]
+    },
+    {
+      "out": "GT",
+      "kind": "OR",
+      "ins": [
+        "gt",
+        "EQ"
+      ]
+    }
+  ],
+  "note": "GT incorrectly uses greater-than-or-equal."
+}

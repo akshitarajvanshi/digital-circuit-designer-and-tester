@@ -1,0 +1,21 @@
+{
+  "name": "xor_correct",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "out": "Y",
+      "kind": "XOR",
+      "ins": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "note": "All four XOR rows pass."
+}

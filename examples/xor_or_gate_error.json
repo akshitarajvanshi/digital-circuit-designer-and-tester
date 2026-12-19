@@ -1,0 +1,21 @@
+{
+  "name": "xor_or_gate_error",
+  "inputs": [
+    "A",
+    "B"
+  ],
+  "outputs": [
+    "Y"
+  ],
+  "gates": [
+    {
+      "out": "Y",
+      "kind": "OR",
+      "ins": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "note": "OR was placed instead of XOR."
+}
